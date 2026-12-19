@@ -1,0 +1,8 @@
+.venv/
+build/
+dist/
+__pycache__/
+*.pyc
+mabusnip.json
+mabusnip-error.log
+*.zip
