@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-# ------------------
-# MabuSnip
-# ------------------
+# 📌 MabuSnip
 # Snipaste風の「範囲選択 -> その場で注釈 -> 保存/コピー/ピン留め」を
 # Windows向けに小さく実装した試作品。
 # UIは PySide6、画像処理は Pillow。グローバルホットキーは Win32 API を直接使う。
@@ -41,9 +39,7 @@ IS_WINDOWS = sys.platform.startswith("win")
 UI_FONT = "Yu Gothic UI"
 
 
-# ------------------
-# データモデル
-# ------------------
+# 📌 データモデル
 
 
 @dataclass
@@ -91,9 +87,7 @@ def app_dir() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
-# ------------------
-# 幾何と描画
-# ------------------
+# 🎨 幾何と描画
 
 
 def normalize_rect(a: tuple[int, int], b: tuple[int, int]) -> tuple[int, int, int, int]:
@@ -184,9 +178,7 @@ def render_annotations(base: Image.Image, annotations: list[Annotation]) -> Imag
 
     for ann in annotations:
         if ann.kind in ("mosaic", "blur") and len(ann.points) >= 2:
-            # ------------------
-            # 領域効果は下地へ先に適用する
-            # ------------------
+            # 📌 領域効果は下地へ先に適用する
             image.alpha_composite(overlay)
             overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
             draw = ImageDraw.Draw(overlay)
@@ -236,9 +228,7 @@ def unique_path(directory: Path, prefix: str = "snip") -> Path:
     return path
 
 
-# ------------------
-# Windows連携
-# ------------------
+# 📌 Windows連携
 
 
 def enable_dpi_awareness() -> None:
@@ -419,9 +409,7 @@ class HotkeyThread(threading.Thread):
                 self.events.put("capture" if msg.wparam == 1 else "pin_clipboard")
 
 
-# ------------------
-# Qtテーマとアイコン
-# ------------------
+# 📌 Qtテーマとアイコン
 
 TOOLS = [
     ("select", "範囲", "v"),
@@ -519,9 +507,7 @@ def make_app_icon() -> QIcon:
     return QIcon(pixmap)
 
 
-# ------------------
-# スタートアップ登録（Windows）
-# ------------------
+# 📌 スタートアップ登録（Windows）
 
 AUTOSTART_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 
@@ -742,9 +728,7 @@ def add_shadow(widget: QWidget, blur: int = 24, alpha: int = 150) -> None:
     widget.setGraphicsEffect(shadow)
 
 
-# ------------------
-# ピン留めウィンドウ
-# ------------------
+# 📌 ピン留めウィンドウ
 
 
 class PinWindow(QWidget):
@@ -830,9 +814,7 @@ class PinWindow(QWidget):
             self.close()
 
 
-# ------------------
-# 編集ツールバー
-# ------------------
+# 📌 編集ツールバー
 
 
 class Toolbar(QWidget):
@@ -859,9 +841,7 @@ class Toolbar(QWidget):
         layout.setContentsMargins(10, 9, 10, 8)
         layout.setSpacing(7)
 
-        # ------------------
-        # ツール行
-        # ------------------
+        # 📌 ツール行
         tool_row = QHBoxLayout()
         tool_row.setSpacing(3)
         self.tool_group = QButtonGroup(self)
@@ -887,9 +867,7 @@ class Toolbar(QWidget):
         divider.setStyleSheet("color: #343b47; background: #343b47; max-height: 1px;")
         layout.addWidget(divider)
 
-        # ------------------
-        # 色・太さ・完了操作の行
-        # ------------------
+        # 📌 色・太さ・完了操作の行
         action_row = QHBoxLayout()
         action_row.setSpacing(4)
         self.color_group = QButtonGroup(self)
@@ -971,9 +949,7 @@ class Toolbar(QWidget):
         self.status_label.setText(text)
 
 
-# ------------------
-# 撮影オーバーレイ
-# ------------------
+# 📌 撮影オーバーレイ
 
 
 class CaptureOverlay(QWidget):
@@ -1018,9 +994,7 @@ class CaptureOverlay(QWidget):
         self.activateWindow()
         self.setFocus()
 
-    # ------------------
-    # 描画
-    # ------------------
+    # 🎨 描画
 
     def paintEvent(self, _event: Any) -> None:
         painter = QPainter(self)
@@ -1138,9 +1112,7 @@ class CaptureOverlay(QWidget):
             painter.setPen(color)
             painter.drawText(text_rect, Qt.AlignmentFlag.AlignCenter, ann.text)
 
-    # ------------------
-    # マウス操作
-    # ------------------
+    # 📌 マウス操作
 
     def _relative(self, point: QPoint) -> tuple[int, int]:
         assert self.selection is not None
@@ -1292,9 +1264,7 @@ class CaptureOverlay(QWidget):
         self.selection = rect
         self.update()
 
-    # ------------------
-    # キーボードと状態変更
-    # ------------------
+    # 🔄 キーボードと状態変更
 
     def keyPressEvent(self, event: Any) -> None:
         key = event.key()
@@ -1372,9 +1342,7 @@ class CaptureOverlay(QWidget):
             self.annotations.clear()
             self.update()
 
-    # ------------------
-    # ツールバー配置
-    # ------------------
+    # 📌 ツールバー配置
 
     def _show_toolbar(self) -> None:
         if self.toolbar is None:
@@ -1404,9 +1372,7 @@ class CaptureOverlay(QWidget):
             y = self.origin[1] + max(0, rect.bottom() - bar_h - 10)
         self.toolbar.move(x, y)
 
-    # ------------------
-    # 完了操作
-    # ------------------
+    # 📌 完了操作
 
     def rendered_image(self) -> Image.Image:
         assert self.selection is not None
@@ -1456,9 +1422,7 @@ class CaptureOverlay(QWidget):
         self.app.control.raise_()
 
 
-# ------------------
-# 常駐ウィンドウとアプリ本体
-# ------------------
+# 📌 常駐ウィンドウとアプリ本体
 
 
 class ControlWindow(QWidget):
@@ -1826,9 +1790,7 @@ def send_to_running_instance(command: str) -> bool:
 
 
 def main() -> None:
-    # ------------------
-    # 撮影座標を実ピクセルへそろえる
-    # ------------------
+    # 🗺️ 撮影座標を実ピクセルへそろえる
     os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "0")
     enable_dpi_awareness()
     args = set(sys.argv[1:])
@@ -1856,9 +1818,7 @@ def main() -> None:
     qt_app.setStyleSheet(APP_QSS)
     qt_app.setQuitOnLastWindowClosed(False)
 
-    # ------------------
-    # 二重起動時は既存プロセスへ指示だけ送る
-    # ------------------
+    # 🚀 二重起動時は既存プロセスへ指示だけ送る
     if send_to_running_instance(command):
         return
     if command in ("enable_startup", "disable_startup"):

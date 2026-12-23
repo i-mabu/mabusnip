@@ -1,6 +1,4 @@
-; ------------------
-; MabuSnip インストーラー（Inno Setup）
-; ------------------
+; 📌 MabuSnip インストーラー（Inno Setup）
 
 #define MyAppName "MabuSnip"
 #define MyAppVersion "0.4.2"

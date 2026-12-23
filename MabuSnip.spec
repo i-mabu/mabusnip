@@ -1,7 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-# ------------------
-# PyInstaller設定（単体exe）
-# ------------------
+# 📌 PyInstaller設定（単体exe）
 
 a = Analysis(
     ['src/mabusnip.py'],
