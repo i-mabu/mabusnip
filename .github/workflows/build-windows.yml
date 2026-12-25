@@ -27,7 +27,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt "pyinstaller>=6,<7"
+          python -m pip install -r requirements.txt -r requirements-build.txt -c requirements.lock.txt
       # 🧪 テスト0件の素通りを防ぐ
       - name: Run tests
         shell: bash

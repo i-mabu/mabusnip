@@ -1,0 +1,14 @@
+# 📌 推移的依存のロック（実行時＋ビルド、2026-12-25解決）
+# 💡 直接依存はrequirements.txt / requirements-build.txtで固定する
+# 💡 更新手順はCONTRIBUTING.ja.mdの「依存関係の更新」を参照
+altgraph==0.17.5
+packaging==26.4
+pefile==2024.8.26; sys_platform == 'win32'
+pillow==13.0.0
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+PySide6==6.8.3
+PySide6_Addons==6.8.3
+PySide6_Essentials==6.8.3
+pywin32-ctypes==0.2.3; sys_platform == 'win32'
+shiboken6==6.8.3

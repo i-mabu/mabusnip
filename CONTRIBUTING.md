@@ -36,3 +36,25 @@ Comment headings in code use the one-line emoji format (for example
   and commits are GPG-signed.
 - Never write secrets or personal information in issues or pull
   requests; mask them first.
+
+## Dependency updates
+
+- Direct dependencies are pinned in the declaration file (`pyproject.toml`,
+  `requirements.txt`, etc.) and transitive ones in
+  `requirements.lock.txt`. Do not return to version ranges. Install with
+  the lock as constraints (for example
+  `pip install . -c requirements.lock.txt`).
+- Updates arrive as Dependabot PRs (weekly; minor/patch grouped, major
+  separate, GitHub Actions included). Merge only when CI (tests, the lock
+  consistency check `scripts/check_dependencies.py`, and the `pip-audit`
+  dependency audit) is green. Review major updates for impact first.
+- To update manually, change the declaration pins and
+  `requirements.lock.txt` in the same change, and pass
+  `python scripts/check_dependencies.py --installed` and
+  `pip-audit -r requirements.lock.txt --no-deps --disable-pip`.
+  Updating only one side is stopped by the CI consistency check.
+- Audit exclusions are allowed one at a time, only when no fixed version
+  exists, with the reason and confirmation date recorded. Remove the
+  exclusion and upgrade once a fix is released.
+- To roll back, revert the update commit so the declaration and lockfile
+  return together. Never revert only one of them.
