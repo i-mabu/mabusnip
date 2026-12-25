@@ -1,2 +1,3 @@
-Pillow>=10.0
-PySide6>=6.6
+# 💡 新しいQtはWindowsのicuuc.dll依存等で壊れる可能性があるため上限を付ける
+Pillow>=10.0,<12
+PySide6>=6.6,<6.9

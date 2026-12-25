@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- CI: PySide6/Pillowに上限を設定。Python 3.11/3.12のテストマトリクス、テスト0件ガード、タグとバージョン・CHANGELOG節の一致検証、成果物欠落時のエラー化、キャンセルはPRのみに変更。
+
 - Documentation: added English and Japanese READMEs (README.md / README.ja.md) and bilingual CONTRIBUTING / SECURITY docs.
 
 ## 0.4.2 - 2026-12-16
