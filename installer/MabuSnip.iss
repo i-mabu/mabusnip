@@ -1,7 +1,7 @@
 ; 📌 MabuSnip インストーラー（Inno Setup）
 
 #define MyAppName "MabuSnip"
-#define MyAppVersion "0.4.2"
+#define MyAppVersion "0.5.0"
 #define MyAppPublisher "i-mabu"
 #define MyAppExeName "MabuSnip.exe"
 

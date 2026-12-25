@@ -34,7 +34,7 @@ from PySide6.QtWidgets import (
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageGrab
 
 APP_NAME = "MabuSnip"
-APP_VERSION = "0.4.2"
+APP_VERSION = "0.5.0"
 IS_WINDOWS = sys.platform.startswith("win")
 UI_FONT = "Yu Gothic UI"
 
@@ -107,9 +107,22 @@ def annotation_bbox(ann: Annotation) -> tuple[int, int, int, int]:
     xs = [p[0] for p in ann.points]
     ys = [p[1] for p in ann.points]
     pad = max(8, ann.width * 2)
+    if ann.kind == "step":
+        radius = max(14, ann.width * 4)
+        return (xs[0] - radius, ys[0] - radius, xs[0] + radius, ys[0] + radius)
     if ann.kind == "text":
         return (xs[0] - pad, ys[0] - pad, xs[0] + max(80, len(ann.text) * 18), ys[0] + 44)
     return (min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad)
+
+
+def next_step_number(annotations: list[Annotation]) -> int:
+    """番号マーカーの次の番号を返す。削除後は最大値の次から続ける。"""
+    numbers = [
+        int(ann.text)
+        for ann in annotations
+        if ann.kind == "step" and ann.text.isdigit()
+    ]
+    return max(numbers, default=0) + 1
 
 
 def load_font(size: int) -> ImageFont.ImageFont:
@@ -200,6 +213,25 @@ def render_annotations(base: Image.Image, annotations: list[Annotation]) -> Imag
         elif ann.kind == "marker" and len(ann.points) >= 2:
             draw.line(ann.points, fill=hex_to_rgba(ann.color, 110),
                       width=max(10, ann.width * 4), joint="curve")
+        elif ann.kind == "step" and ann.text:
+            # 💡 手順説明用の自動採番マーカー
+            radius = max(14, ann.width * 4)
+            x, y = ann.points[0]
+            draw.ellipse(
+                (x - radius, y - radius, x + radius, y + radius),
+                fill=color,
+                outline=(255, 255, 255, 255),
+                width=2,
+            )
+            font = load_font(max(16, radius))
+            bbox = draw.textbbox((0, 0), ann.text, font=font)
+            draw.text(
+                (x - (bbox[2] - bbox[0]) / 2 - bbox[0],
+                 y - (bbox[3] - bbox[1]) / 2 - bbox[1]),
+                ann.text,
+                fill=(255, 255, 255, 255),
+                font=font,
+            )
         elif ann.kind == "text" and ann.text:
             font = load_font(max(18, ann.width * 6 + 12))
             x, y = ann.points[0]
@@ -420,6 +452,7 @@ TOOLS = [
     ("pen", "ペン", "p"),
     ("marker", "蛍光", "h"),
     ("text", "文字", "t"),
+    ("step", "番号", "n"),
     ("mosaic", "モザイク", "m"),
     ("blur", "ぼかし", "b"),
     ("eraser", "消す", "e"),
@@ -696,6 +729,12 @@ def tool_icon(tool: str) -> QIcon:
     elif tool == "text":
         painter.setFont(QFont(UI_FONT, 24, QFont.Weight.Bold))
         painter.drawText(QRect(0, 0, 44, 44), Qt.AlignmentFlag.AlignCenter, "T")
+    elif tool == "step":
+        painter.setBrush(QColor("#ff3b30"))
+        painter.setPen(QPen(QColor("white"), 2))
+        painter.drawEllipse(QPoint(22, 22), 13, 13)
+        painter.setFont(QFont(UI_FONT, 16, QFont.Weight.Bold))
+        painter.drawText(QRect(0, 0, 44, 44), Qt.AlignmentFlag.AlignCenter, "1")
     elif tool == "mosaic":
         painter.setPen(Qt.PenStyle.NoPen)
         shades = ["#8e9aab", "#d7dee8", "#5b6675", "#aeb9c8"]
@@ -1099,6 +1138,19 @@ class CaptureOverlay(QWidget):
                                 Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap,
                                 Qt.PenJoinStyle.RoundJoin))
             painter.drawPolyline(QPolygon(points))
+        elif ann.kind == "step" and ann.text and points:
+            radius = max(14, ann.width * 4)
+            painter.setBrush(color)
+            painter.setPen(QPen(QColor("white"), 2))
+            painter.drawEllipse(points[0], radius, radius)
+            painter.setPen(QColor("white"))
+            painter.setFont(QFont(UI_FONT, max(13, radius - 2), QFont.Weight.Bold))
+            painter.drawText(
+                QRect(points[0].x() - radius, points[0].y() - radius,
+                      radius * 2, radius * 2),
+                Qt.AlignmentFlag.AlignCenter,
+                ann.text,
+            )
         elif ann.kind == "text" and ann.text and points:
             font = QFont(UI_FONT, max(16, ann.width * 5 + 10), QFont.Weight.Bold)
             painter.setFont(font)
@@ -1133,6 +1185,15 @@ class CaptureOverlay(QWidget):
             self._begin_select_drag(point)
             return
         rel = self._relative(point)
+        if self.tool == "step":
+            self._push_undo()
+            self.annotations.append(Annotation(
+                "step", [rel], self.color, self.line_width,
+                str(next_step_number(self.annotations)),
+            ))
+            self.update()
+            self._drag_start = None
+            return
         if self.tool == "text":
             text, ok = QInputDialog.getText(self, "文字", "入れる文字")
             if ok and text:
@@ -1166,7 +1227,7 @@ class CaptureOverlay(QWidget):
         if self.tool == "select":
             self._update_select_drag(point)
             return
-        if self.tool in ("text", "eraser"):
+        if self.tool in ("text", "step", "eraser"):
             return
         rel = self._relative(point)
         if self.tool in ("pen", "marker"):
@@ -1199,7 +1260,7 @@ class CaptureOverlay(QWidget):
             self._drag_start = None
             self._place_toolbar()
             return
-        if self.tool in ("text", "eraser") or self.selection is None:
+        if self.tool in ("text", "step", "eraser") or self.selection is None:
             self._drag_start = None
             return
         rel = self._relative(point)
@@ -1589,6 +1650,9 @@ class MabuSnipApp:
         pin = self.tray_pin_action
         pin.triggered.connect(self.pin_clipboard)
         menu.addAction(pin)
+        close_pins = QAction("ピン留めをすべて閉じる", menu)
+        close_pins.triggered.connect(self.close_all_pins)
+        menu.addAction(close_pins)
         menu.addSeparator()
         show = QAction("ウィンドウを表示", menu)
         show.triggered.connect(self.show_control)
@@ -1634,6 +1698,8 @@ class MabuSnipApp:
             self.start_capture()
         elif command == "pin":
             self.pin_clipboard()
+        elif command == "close_pins":
+            self.close_all_pins()
         elif command == "quit":
             self.quit()
         elif command == "enable_startup":
@@ -1702,6 +1768,14 @@ class MabuSnipApp:
 
     def add_pin(self, pin: PinWindow) -> None:
         self.pins.append(pin)
+
+    def close_all_pins(self) -> None:
+        """表示中のピン留めをすべて閉じる。"""
+        pins = [pin for pin in self.pins if pin.isVisible()]
+        for pin in pins:
+            pin.close()
+        self.pins.clear()
+        self.control.set_status(f"ピン留めを {len(pins)} 件閉じました")
 
     def _poll_events(self) -> None:
         try:
@@ -1800,6 +1874,8 @@ def main() -> None:
         command = "capture"
     elif "--pin" in args:
         command = "pin"
+    elif "--close-pins" in args:
+        command = "close_pins"
     elif "--quit" in args:
         command = "quit"
     elif "--enable-startup" in args:

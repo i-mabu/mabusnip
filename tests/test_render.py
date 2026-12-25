@@ -8,7 +8,12 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from mabusnip import Annotation, normalize_rect, render_annotations  # noqa: E402
+from mabusnip import (  # noqa: E402
+    Annotation,
+    next_step_number,
+    normalize_rect,
+    render_annotations,
+)
 
 
 class RenderTest(unittest.TestCase):
@@ -24,6 +29,14 @@ class RenderTest(unittest.TestCase):
         ])
         self.assertEqual(result.size, base.size)
         self.assertNotEqual(result.getpixel((20, 50)), (255, 255, 255))
+
+    def test_step_marker(self) -> None:
+        base = Image.new("RGB", (120, 80), "white")
+        anns = [Annotation("step", [(30, 30)], "#ff3b30", 4, "1")]
+        self.assertEqual(next_step_number(anns), 2)
+        self.assertEqual(next_step_number([]), 1)
+        result = render_annotations(base, anns)
+        self.assertNotEqual(result.getpixel((30, 18)), (255, 255, 255))
 
     def test_mosaic_and_blur(self) -> None:
         base = Image.new("RGB", (120, 80), "white")

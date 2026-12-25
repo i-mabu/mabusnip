@@ -16,7 +16,7 @@ and a toolbar appears right after selection for editing.
 
 - Press `F1` to freeze all monitors and select a region (multi-monitor support)
 - Toolbar appears immediately after selection for in-place editing
-- Rectangle, ellipse, arrow, line, pen, highlighter, text, mosaic, blur, and eraser tools
+- Rectangle, ellipse, arrow, line, pen, highlighter, text, numbered step markers, mosaic, blur, and eraser tools
 - Color and thickness changes, undo / redo, clear all annotations
 - `Ctrl+S` to save as, `Ctrl+Shift+S` for quick save, `Ctrl+C` / `Enter` to copy
 - Pin the edited result always-on-top; `F3` pins the clipboard image too
@@ -48,7 +48,7 @@ Use `run_background.bat` to start in the background.
 | Undo / redo | `Ctrl+Z` / `Ctrl+Y` |
 
 Editing tool shortcuts: `V` select, `R` rectangle, `O` ellipse,
-`A` arrow, `L` line, `P` pen, `H` highlighter, `T` text, `M` mosaic,
+`A` arrow, `L` line, `P` pen, `H` highlighter, `T` text, `N` numbered marker, `M` mosaic,
 `B` blur, `E` eraser.
 
 Command-line operation is also available:
@@ -57,6 +57,7 @@ Command-line operation is also available:
 MabuSnip.exe --background
 MabuSnip.exe --capture
 MabuSnip.exe --pin
+MabuSnip.exe --close-pins
 MabuSnip.exe --enable-startup
 MabuSnip.exe --create-desktop-shortcut
 MabuSnip.exe --quit
