@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- イシュー・プルリクエスト運用を全リポジトリ共通の形へ統一した（小さい話題ごとにイシューを一つ作成し、節目ごとにメモコメントを残す。イシューテンプレート3種、PRテンプレート、ラベル体系、CONTRIBUTINGの明記）。
+
 - CI: PySide6/Pillowに上限を設定。Python 3.11/3.12のテストマトリクス、テスト0件ガード、タグとバージョン・CHANGELOG節の一致検証、成果物欠落時のエラー化、キャンセルはPRのみに変更。
 
 - Documentation: added English and Japanese READMEs (README.md / README.ja.md) and bilingual CONTRIBUTING / SECURITY docs.
