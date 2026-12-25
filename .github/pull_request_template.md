@@ -1,13 +1,28 @@
-## 変更内容
+## Summary / 概要
 
-## 確認したこと
-
-- [ ] `python -m unittest discover -s tests` が通る
-- [ ] Windows実機で起動と撮影を確認した（可能な場合）
+<!-- What this PR changes and why. / 何を変更したか、なぜ変更したか -->
 
 ## Related issue / 関連イシュー
 
 Closes #
 
+<!-- One issue per small topic; keep this PR to that topic.
+     イシューは小さい話題ごとに一つ。このPRもその話題に絞ってください。 -->
+
+## Changes / 変更点
+
+-
+
+## Verification / 検証
+
+<!-- Tests and checks run, and their results. / 実行したテスト・確認と結果 -->
+
+## Checklist
+
+- [ ] Tests/checks pass, and results are written above
 - [ ] Progress, decisions, verification results, and remaining work are
       recorded as memo comments on the issue
+- [ ] Documentation updated (README / CHANGELOG) if needed
+- [ ] No secrets or personal information included
+- [ ] `python -m unittest discover -s tests` passes
+- [ ] Verified startup and capture on a real Windows machine (if possible)
