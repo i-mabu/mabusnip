@@ -1,11 +1,16 @@
 # Contributing
 
-バグ報告や機能提案はGitHub Issuesへお願いします。再現手順、Windowsのバージョン、モニター構成、使ったホットキーを書いてもらえると助かります。
+[English](CONTRIBUTING.md) | [日本語](CONTRIBUTING.ja.md)
 
-Pull Requestを送る場合は、変更内容を小さく分け、テストが通ることを確認してください。
+Please report bugs and feature requests via GitHub Issues. Including
+reproduction steps, your Windows version, monitor setup, and the hotkey
+you used helps a lot.
+
+If you send a pull request, keep changes small and make sure the tests pass.
 
 ```text
 python -m unittest discover -s tests
 ```
 
-コード内のコメント見出しは、絵文字付き1行形式（例: `# 📌 ○○`）にし、コメント本文は基本的に日本語で書いてください。
+Comment headings in code use the one-line emoji format (for example
+`# 📌 ○○`), and comment bodies are written in Japanese.

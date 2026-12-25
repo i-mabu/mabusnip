@@ -1,6 +1,11 @@
 # Security Policy
 
-MabuSnipはネットワーク通信を行わず、撮影画像や設定を外部へ送信しません。
-設定ファイル `mabusnip.json`、保存した画像、ログには個人情報が含まれる場合があるため、Issueへ添付する前に内容を確認してください。
+[English](SECURITY.md) | [日本語](SECURITY.ja.md)
 
-脆弱性を見つけた場合は、公開Issueではなくリポジトリ管理者へ連絡してください。
+MabuSnip performs no network communication and never sends captured
+images or settings anywhere. The settings file `mabusnip.json`, saved
+images, and logs may contain personal information, so check their
+contents before attaching them to an issue.
+
+If you find a vulnerability, please contact the repository maintainer
+instead of opening a public issue.

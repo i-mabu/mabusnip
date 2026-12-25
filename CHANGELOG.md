@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Documentation: added English and Japanese READMEs (README.md / README.ja.md) and bilingual CONTRIBUTING / SECURITY docs.
+
 ## 0.4.2 - 2026-12-16
 
 - デスクトップアイコン作成ON/OFFを追加

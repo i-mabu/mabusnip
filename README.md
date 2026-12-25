@@ -1,50 +1,57 @@
 # MabuSnip
 
+[English](README.md) | [日本語](README.ja.md)
+
 ![MabuSnip icon](assets/mabusnip.png)
 
-Windows向けの、範囲選択してその場で編集・保存できるスクリーンショットツールです。
-全モニターを凍結して範囲を選び、表示されるツールバーで注釈を付けてから、保存・コピー・ピン留めできます。
+A screenshot tool for Windows: select a region, annotate it on the spot,
+then save, copy, or pin it. All monitors are frozen while you select,
+and a toolbar appears right after selection for editing.
 
-![常駐ウィンドウ](docs/images/control-window.png)
+![Resident window](docs/images/control-window.png)
 
-![編集ツールバー](docs/images/toolbar.png)
+![Editing toolbar](docs/images/toolbar.png)
 
-## 特徴
+## Features
 
-- `F1` で全モニターを凍結して範囲選択（マルチモニター対応）
-- 選択直後にツールバーを表示し、その場で編集
-- 四角・丸・矢印・線・ペン・蛍光ペン・文字・モザイク・ぼかし・消しゴム
-- 色・太さ変更、Undo / Redo、注釈の全消去
-- `Ctrl+S` で名前を付けて保存、`Ctrl+Shift+S` でクイック保存、`Ctrl+C` / `Enter` でコピー
-- 編集結果を最前面へピン留め。`F3` でクリップボード画像もピン留め
-- ピン留め画像はドラッグ移動、ホイールで拡大縮小、`Ctrl+ホイール` で透明度変更、ダブルクリックで閉じる
-- システムトレイ常駐、バックグラウンド起動、二重起動防止
-- スタートアップ登録とデスクトップアイコン作成を、常駐ウィンドウとトレイメニューから切り替え
-- ホットキーが他アプリと競合した場合は、代替キーへ自動で切り替え
-- ネットワーク通信なし。撮影画像や設定を外部へ送信しません
+- Press `F1` to freeze all monitors and select a region (multi-monitor support)
+- Toolbar appears immediately after selection for in-place editing
+- Rectangle, ellipse, arrow, line, pen, highlighter, text, mosaic, blur, and eraser tools
+- Color and thickness changes, undo / redo, clear all annotations
+- `Ctrl+S` to save as, `Ctrl+Shift+S` for quick save, `Ctrl+C` / `Enter` to copy
+- Pin the edited result always-on-top; `F3` pins the clipboard image too
+- Pinned images can be dragged, resized with the wheel, made transparent with `Ctrl+wheel`, and closed with a double-click
+- System tray residency, background startup, single-instance guard
+- Toggle startup registration and desktop icon creation from the resident window or tray menu
+- If a hotkey conflicts with another app, it automatically falls back to an alternate key
+- No network communication: captured images and settings are never sent anywhere
 
-![注釈サンプル](docs/images/annotation-sample.png)
+![Annotation sample](docs/images/annotation-sample.png)
 
-## 使い方
+## Usage
 
-単体exeを使う場合は、`MabuSnip.exe` をダブルクリックするだけです。PythonやPySide6のインストールは不要です。
+With the standalone executable, just double-click `MabuSnip.exe`.
+No Python or PySide6 installation is needed.
 
-ソースから起動する場合は、Python 3.12 が入っている環境で `run_windows.bat` をダブルクリックします。
-`.venv` を作成し、必要なパッケージを入れます。バックグラウンドで起動する場合は `run_background.bat` を使います。
+To run from source, double-click `run_windows.bat` in an environment
+with Python 3.12. It creates `.venv` and installs the required packages.
+Use `run_background.bat` to start in the background.
 
-| 操作 | キー |
+| Action | Key |
 | --- | --- |
-| 範囲選択して編集 | `F1`（競合時は `Ctrl+Alt+A`） |
-| クリップボード画像をピン留め | `F3`（競合時は `Ctrl+Alt+P`） |
-| 名前を付けて保存 | `Ctrl+S` |
-| クイック保存 | `Ctrl+Shift+S` |
-| コピーして終了 | `Ctrl+C` / `Enter` |
-| キャンセル | `Esc` |
-| 元に戻す / やり直す | `Ctrl+Z` / `Ctrl+Y` |
+| Select region and edit | `F1` (`Ctrl+Alt+A` on conflict) |
+| Pin clipboard image | `F3` (`Ctrl+Alt+P` on conflict) |
+| Save as | `Ctrl+S` |
+| Quick save | `Ctrl+Shift+S` |
+| Copy and finish | `Ctrl+C` / `Enter` |
+| Cancel | `Esc` |
+| Undo / redo | `Ctrl+Z` / `Ctrl+Y` |
 
-編集ツールのショートカットは、`V` 選択、`R` 四角、`O` 丸、`A` 矢印、`L` 線、`P` ペン、`H` 蛍光ペン、`T` 文字、`M` モザイク、`B` ぼかし、`E` 消しゴムです。
+Editing tool shortcuts: `V` select, `R` rectangle, `O` ellipse,
+`A` arrow, `L` line, `P` pen, `H` highlighter, `T` text, `M` mosaic,
+`B` blur, `E` eraser.
 
-コマンドラインからも操作できます。
+Command-line operation is also available:
 
 ```text
 MabuSnip.exe --background
@@ -55,10 +62,11 @@ MabuSnip.exe --create-desktop-shortcut
 MabuSnip.exe --quit
 ```
 
-## 設定
+## Configuration
 
-クイック保存先は既定で `ピクチャ\MabuSnip` です。
-実行ファイルと同じ場所に `mabusnip.json` を置くと変更できます。`mabusnip.example.json` を参考にしてください。
+The quick-save directory defaults to `Pictures\MabuSnip`.
+Place a `mabusnip.json` next to the executable to change it;
+see `mabusnip.example.json`.
 
 ```json
 {
@@ -69,18 +77,20 @@ MabuSnip.exe --quit
 }
 ```
 
-## ビルド
+## Building
 
-単体exeを作る場合は `build_windows.bat` を実行します。
-PyInstallerで `dist\MabuSnip.exe` とポータブルZIPを生成します。
+Run `build_windows.bat` to build the standalone executable.
+PyInstaller produces `dist\MabuSnip.exe` and a portable ZIP.
 
-Inno Setupが入っている場合は `build_installer.bat` でインストーラーも作れます。
-インストール時にデスクトップアイコンとスタートアップ登録を選べます。
+If Inno Setup is installed, `build_installer.bat` also builds an
+installer, which can optionally create a desktop icon and register
+startup on install.
 
-GitHub Actionsのワークフロー（`.github/workflows/build-windows.yml`）でも、Windows上で単体exeを自動ビルドできます。
-タグを付けるとリリースへexeが添付されます。
+The GitHub Actions workflow (`.github/workflows/build-windows.yml`)
+can also build the standalone executable on Windows automatically.
+Pushing a tag attaches the executable to the release.
 
-## 開発
+## Development
 
 ```text
 python -m pip install -r requirements.txt
@@ -88,16 +98,16 @@ python src/mabusnip.py
 python -m unittest discover -s tests
 ```
 
-## 未実装
+## Not implemented
 
-- ウィンドウやUI要素の自動検出
-- スクロールキャプチャ
+- Automatic detection of windows or UI elements
+- Scrolling capture
 - OCR
-- 撮影履歴
-- ホットキー設定画面（現在は `mabusnip.json` で変更）
+- Capture history
+- Hotkey settings UI (currently changed via `mabusnip.json`)
 
-## ライセンス
+## License
 
-MIT Licenseです。詳細は [LICENSE](LICENSE) を参照してください。
+MIT License. See [LICENSE](LICENSE) for details.
 
-MabuSnipは独自実装のツールであり、Snipasteとは関係ありません。
+MabuSnip is an independent implementation and is not affiliated with Snipaste.
