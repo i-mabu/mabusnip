@@ -16,6 +16,9 @@ jobs:
   test:
     runs-on: windows-latest
     timeout-minutes: 15
+    env:
+      # 💡 Windowsのコンソール文字コードで日本語出力が落ちないようにする
+      PYTHONUTF8: "1"
     strategy:
       fail-fast: false
       matrix:

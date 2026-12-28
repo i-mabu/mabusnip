@@ -16,6 +16,9 @@ import sys
 import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# 💡 Windowsのコンソール文字コードでも日本語メッセージで落ちないようにする
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 LOCK = ROOT / "requirements.lock.txt"
 # 💡 ロックが空・極端に少ない場合は空回りとして失敗させる
 MIN_LOCK_ENTRIES = 8
