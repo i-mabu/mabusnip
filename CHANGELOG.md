@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- CIのtestジョブを仮想環境へ隔離した（ランナー同梱の
+  パッケージが導入済み検査に混ざる問題の対策。あわせて
+  テスト失敗時に末尾をannotationへ出すようにした）
 - DependabotにPySide6系（pyside6 / pyside6-addons /
   pyside6-essentials / shiboken6）のignoreを追加した。
   新しいQtのWindows icuuc.dll依存等を避けるため6.8.3へ
