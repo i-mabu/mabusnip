@@ -16,6 +16,18 @@ updates:
         update-types:
           - minor
           - patch
+    # 💡 PySide6系は新しいQtのWindows icuuc.dll依存等を避けるため
+    # 💡 6.8.3へ意図的に固定している（requirements.txt参照）。
+    # 💡 固定を外す判断が出るまで更新提案自体を止める
+    ignore:
+      - dependency-name: "pyside6"
+        versions: [">=6.8.4"]
+      - dependency-name: "pyside6-addons"
+        versions: [">=6.8.4"]
+      - dependency-name: "pyside6-essentials"
+        versions: [">=6.8.4"]
+      - dependency-name: "shiboken6"
+        versions: [">=6.8.4"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
