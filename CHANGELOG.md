@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+- CIのtestジョブを仮想環境へ隔離した（ランナー同梱の
+  パッケージが導入済み検査に混ざる問題の対策。あわせて
+  テスト失敗時に末尾をannotationへ出すようにした）
+- DependabotにPySide6系（pyside6 / pyside6-addons /
+  pyside6-essentials / shiboken6）のignoreを追加した。
+  新しいQtのWindows icuuc.dll依存等を避けるため6.8.3へ
+  意図的に固定しており、固定を外す判断が出るまで
+  6.8.4以上の更新提案を止める
+
 - 依存関係の不安定化を防ぐ機構をそろえた（直接依存を固定しPillowは脆弱性修正版13.0.0へ更新、PyInstallerは `requirements-build.txt` へ分離して固定、`requirements.lock.txt`・ロック一致検査・CI依存監査 `pip-audit`、Dependabotのminor/patchグループ化・major分離、更新・戻し手順の文書化）。Pillow 13.0.0のCVE-2026-137940は修正版が無いため監査で1件だけ除外（2026-12-25確認）
 
 - 参考プロジェクト比較による改善（#1）: 自動採番の番号マーカー注釈、ピン留め一括終了（トレイ・`--close-pins`）を追加し、バージョンを0.5.0へ更新
