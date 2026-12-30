@@ -6,3 +6,8 @@ __pycache__/
 mabusnip.json
 mabusnip-error.log
 *.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
