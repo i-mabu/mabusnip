@@ -1,6 +1,6 @@
 # 📌 推移的依存のロック（実行時＋ビルド、2026-12-25解決）
 # 💡 直接依存はrequirements.txt / requirements-build.txtで固定する
-# 💡 更新手順はCONTRIBUTING.ja.mdの「依存関係の更新」を参照
+# 💡 更新手順はCONTRIBUTING.mdの「依存関係の更新」を参照
 altgraph==0.17.5
 packaging==26.4
 pefile==2024.8.26; sys_platform == 'win32'
