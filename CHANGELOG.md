@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- 構成最適化: 巨大化した `src/mabusnip.py`（約74KB）を `mabusnip_core`（データモデル・描画、Qt非依存）/ `mabusnip_theme` / `mabusnip_windows` / `mabusnip_widgets` へ分割し、本体は常駐ウィンドウ・アプリ本体と従来の名前の再公開だけにした。PyInstallerの `pathex` に `src` を明示した。描画の検証はQt非依存のコアに対して実施した（この環境にPySide6が無く、従来テストは分割前からimportで失敗する）。
+
 - CONTRIBUTING・SECURITYを日本語正本化し（日本語 `*.md`／英語 `*.en.md`）、言語切替リンクと参照を更新した。
 
 - 文書: 日本語READMEを正本の `README.md` とし、英語READMEを `README.en.md` へ移して、言語切替リンクと参照を更新した。

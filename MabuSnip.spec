@@ -3,7 +3,7 @@
 
 a = Analysis(
     ['src/mabusnip.py'],
-    pathex=[],
+    pathex=['src'],
     binaries=[],
     datas=[('assets/mabusnip.ico', 'assets'), ('assets/mabusnip.png', 'assets')],
     hiddenimports=[],
